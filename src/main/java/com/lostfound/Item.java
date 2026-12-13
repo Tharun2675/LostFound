@@ -9,4 +9,5 @@ public class Item {
     public Date itemDate;
     public String contactName, contactEmail, contactPhone;
     public String status;
+    public boolean showInLostItems;
 }

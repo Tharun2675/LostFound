@@ -34,6 +34,7 @@ public class ReportLostServlet extends HttpServlet {
             i.contactEmail = email.trim();
             i.contactPhone = req.getParameter("phone");
             i.status       = "Lost";
+            i.showInLostItems = "on".equals(req.getParameter("showInLostItems"));
 
             long id = new ItemDAO().save(i);
 
