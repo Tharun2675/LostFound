@@ -28,8 +28,12 @@ public class PublicLostItemsServlet extends HttpServlet {
             } else {
                 html.append("<div class='public-items'>");
                 for (Item i : items) {
-                    html.append("<article class='public-item'><h2>").append(Page.esc(i.name)).append("</h2>")
-                        .append("<p class='public-meta'>").append(Page.esc(i.category))
+                    html.append("<article class='public-item'><h2>").append(Page.esc(i.name)).append("</h2>");
+                    if (i.contactName != null && !i.contactName.isBlank()) {
+                        html.append("<p class='public-owner'>Posted by: ")
+                            .append(Page.esc(i.contactName)).append("</p>");
+                    }
+                    html.append("<p class='public-meta'>").append(Page.esc(i.category))
                         .append(" · ").append(Page.esc(i.status));
                     if (i.itemDate != null) html.append(" · ").append(Page.esc(i.itemDate.toString()));
                     html.append("</p>");
