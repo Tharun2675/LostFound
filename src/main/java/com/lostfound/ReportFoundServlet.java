@@ -11,7 +11,7 @@ public class ReportFoundServlet extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
-        resp.setContentType("text/html");
+        resp.setContentType("text/html;charset=UTF-8");
         try {
             Item f = new Item();
             f.type         = "FOUND";
@@ -55,11 +55,14 @@ public class ReportFoundServlet extends HttpServlet {
                 }
             }
 
-            resp.getWriter().println("<p>Thank you! Found item recorded. "
-                + notified + " owner(s) notified by email.</p>");
+            String msg = notified > 0
+            ? "We emailed <b>" + notified + "</b> owner(s) your contact details. Thank you for being awesome!"
+            : "We saved your report. If an owner reports a matching item, we'll help them find you. Thank you!";
+            resp.getWriter().println(Page.wrap("🎉", "Thank you, hero!", msg, "index.html", "Back to home"));
         } catch (Exception e) {
             e.printStackTrace();
-            resp.getWriter().println("<p>Something went wrong. Please try again.</p>");
+            resp.getWriter().println(Page.wrap("😵", "Something went wrong",
+            "Please try again in a moment.", "found.html", "← Try again"));
         }
     }
 }
