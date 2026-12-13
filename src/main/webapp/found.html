@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>Report Found Item</title></head>
+<body>
+  <h2>Report a Found Item</h2>
+  <form action="reportFound" method="post">
+    Your name: <input name="finderName" required><br><br>
+    Your email: <input type="email" name="email" required><br><br>
+    Your phone: <input name="phone" required><br><br>
+    Item name: <input name="name" required><br><br>
+    Category:
+    <select name="category">
+      <option>Electronics</option><option>Documents</option><option>Bags</option>
+      <option>Keys</option><option>Clothing</option><option>Other</option>
+    </select><br><br>
+    Description: <textarea name="description"></textarea><br><br>
+    Place found: <input name="location"><br><br>
+    Date found: <input type="date" name="date" required><br><br>
+    <button type="submit">Submit</button>
+  </form>
+</body>
+</html>
