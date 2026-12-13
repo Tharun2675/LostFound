@@ -54,6 +54,7 @@ public class ReportLostServlet extends HttpServlet {
             e.printStackTrace();
             resp.getWriter().println(Page.wrap("😵", "Something went wrong",
     "Please try again in a moment.", "lost.html", "← Try again"));
+            e.printStackTrace();
         }
     }
 }
