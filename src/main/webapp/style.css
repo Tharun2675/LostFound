@@ -69,3 +69,8 @@ textarea{min-height:90px;resize:vertical}
 .public-item p{margin:6px 0;overflow-wrap:anywhere}
 .public-meta{font-size:.88rem;color:#636e72}
 .empty-state{text-align:center;padding:28px 16px;color:#636e72}
+
+.public-owner {
+    font-weight: 600;
+    margin: 8px 0;
+}

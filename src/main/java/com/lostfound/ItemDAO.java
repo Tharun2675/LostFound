@@ -56,9 +56,9 @@ public class ItemDAO {
     }
 
 
-    /** Publicly visible lost reports; never fetches or exposes contact details. */
+    /** Publicly visible lost reports; exposes only the owner's display name, not contact details. */
     public List<Item> findPublicLostItems() throws SQLException {
-        String sql = "SELECT id,name,category,description,location,item_date,status "
+        String sql = "SELECT id,name,category,description,location,item_date,status,contact_name "
                    + "FROM items WHERE type='LOST' AND show_in_lost_items=TRUE "
                    + "ORDER BY id DESC";
         List<Item> out = new ArrayList<>();
@@ -74,6 +74,7 @@ public class ItemDAO {
                 i.location = rs.getString("location");
                 i.itemDate = rs.getDate("item_date");
                 i.status = rs.getString("status");
+                i.contactName = rs.getString("contact_name");
                 out.add(i);
             }
         }
