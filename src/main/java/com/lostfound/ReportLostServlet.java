@@ -13,11 +13,12 @@ public class ReportLostServlet extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
-        resp.setContentType("text/html");
+        resp.setContentType("text/html;charset=UTF-8");
         String email = req.getParameter("email");
 
         if (email == null || !EMAIL.matcher(email.trim()).matches()) {
-            resp.getWriter().println("<p>Please enter a valid email address. <a href='lost.html'>Back</a></p>");
+            resp.getWriter().println(Page.wrap("📧", "Hmm, that email looks off",
+    "Please enter a valid email address so we can reach you.", "lost.html", "← Go back"));
             return;
         }
 
@@ -45,11 +46,14 @@ public class ReportLostServlet extends HttpServlet {
                 mailEx.printStackTrace();   // complaint is saved even if the mail fails
             }
 
-            resp.getWriter().println("<p>Complaint registered. ID: " + id
-                + ". A confirmation was sent to " + i.contactEmail + ".</p>");
+            resp.getWriter().println(Page.wrap("📬", "Complaint registered!",
+    "Your complaint ID is <b>#" + id + "</b>. We sent a confirmation to <b>"
+    + Page.esc(i.contactEmail) + "</b>. We'll email you as soon as someone finds your item.",
+    "index.html", "Back to home"));
         } catch (Exception e) {
             e.printStackTrace();
-            resp.getWriter().println("<p>Something went wrong. Please try again.</p>");
+            resp.getWriter().println(Page.wrap("😵", "Something went wrong",
+    "Please try again in a moment.", "lost.html", "← Try again"));
         }
     }
 }
